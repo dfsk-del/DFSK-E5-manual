@@ -1,0 +1,6 @@
+{
+  "name": "DFSK E5 DE-i Owner's Manual",
+  "description": "Offline self-contained owner's manual for the DFSK E5 DE-i plug-in hybrid SUV featuring embedded manual diagrams, dashboard indicator light explorer, DE-i powertrain visualizer, fuse box lookup, and technical specifications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
