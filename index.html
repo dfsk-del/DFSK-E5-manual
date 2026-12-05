@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -1173,7 +1173,7 @@ mark {
           <button id="bmTopBtn" class="tool-btn" type="button"><span>★</span><span class="btn-lbl">Bookmarks (0)</span></button>
           <button id="downloadHtmlBtn" class="tool-btn" type="button" title="Download standalone offline HTML file"><span>↓</span><span class="btn-lbl">Save HTML</span></button>
           <button id="printBtn" class="tool-btn" type="button"><span>⎙</span><span class="btn-lbl">Print</span></button>
-          <button id="themeBtn" class="tool-btn" type="button"><span>◐</span><span class="btn-lbl">Dark Mode</span></button>
+          <button id="themeBtn" class="tool-btn" type="button"><span>◐</span><span class="btn-lbl">Light Mode</span></button>
         </div>
       </header>
 
@@ -1224,7 +1224,7 @@ mark {
       const saved = localStorage.getItem('dfsk_e5_theme');
       if (saved === 'dark' || saved === 'light') return saved;
     } catch (e) {}
-    return 'light';
+    return 'dark';
   }
 
   function saveTheme(t) {
@@ -2025,7 +2025,7 @@ mark {
     document.getElementById('bmTopBtn').addEventListener('click', () => navigate('bookmarks'));
     document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
       const clone = document.documentElement.cloneNode(true);
-      clone.setAttribute('data-theme', 'light');
+      clone.setAttribute('data-theme', state.theme || 'dark');
       clone.querySelectorAll('script[src*="/@vite"], script[src*="vite/client"]').forEach(el => el.remove());
       const nav = clone.querySelector('#navTree'); if (nav) nav.innerHTML = '';
       const bc = clone.querySelector('#breadcrumb'); if (bc) bc.innerHTML = '';
