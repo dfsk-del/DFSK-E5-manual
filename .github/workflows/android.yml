@@ -44,8 +44,22 @@ jobs:
           name: DFSK E5 User Manual
           path: app/build/outputs/apk/debug/DFSK E5 User Manual.apk
 
+      - name: Check Play Store signing secrets
+        id: signing
+        env:
+          PLAY_KEYSTORE_BASE64: ${{ secrets.PLAY_KEYSTORE_BASE64 }}
+          PLAY_KEYSTORE_PASSWORD: ${{ secrets.PLAY_KEYSTORE_PASSWORD }}
+          PLAY_KEY_ALIAS: ${{ secrets.PLAY_KEY_ALIAS }}
+          PLAY_KEY_PASSWORD: ${{ secrets.PLAY_KEY_PASSWORD }}
+        run: |
+          if [ -n "$PLAY_KEYSTORE_BASE64" ] && [ -n "$PLAY_KEYSTORE_PASSWORD" ] && [ -n "$PLAY_KEY_ALIAS" ] && [ -n "$PLAY_KEY_PASSWORD" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build Signed Play Store App Bundle (AAB)
-        if: ${{ secrets.PLAY_KEYSTORE_BASE64 != '' && secrets.PLAY_KEYSTORE_PASSWORD != '' && secrets.PLAY_KEY_ALIAS != '' && secrets.PLAY_KEY_PASSWORD != '' }}
+        if: steps.signing.outputs.enabled == 'true'
         env:
           PLAY_KEYSTORE_BASE64: ${{ secrets.PLAY_KEYSTORE_BASE64 }}
           RELEASE_STORE_FILE: ${{ github.workspace }}/app/release-keystore.jks
@@ -58,9 +72,8 @@ jobs:
           ./gradlew bundleRelease
 
       - name: Upload Play Store AAB
-        if: ${{ secrets.PLAY_KEYSTORE_BASE64 != '' && secrets.PLAY_KEYSTORE_PASSWORD != '' && secrets.PLAY_KEY_ALIAS != '' && secrets.PLAY_KEY_PASSWORD != '' }}
+        if: steps.signing.outputs.enabled == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: DFSK E5 User Manual Play Store AAB
           path: app/build/outputs/bundle/release/app-release.aab
-
