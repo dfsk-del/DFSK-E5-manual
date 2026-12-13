@@ -21,7 +21,7 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.7'
+          gradle-version: '8.13'
 
       - name: Bundle offline manual into Android assets
         run: |
@@ -31,7 +31,7 @@ jobs:
       - name: Ensure gradlew and grant execute permission
         run: |
           if [ ! -f gradlew ]; then
-            gradle wrapper --gradle-version 8.7
+            gradle wrapper --gradle-version 8.13
           fi
           chmod +x gradlew
 
@@ -43,3 +43,24 @@ jobs:
         with:
           name: DFSK E5 User Manual
           path: app/build/outputs/apk/debug/DFSK E5 User Manual.apk
+
+      - name: Build Signed Play Store App Bundle (AAB)
+        if: ${{ secrets.PLAY_KEYSTORE_BASE64 != '' && secrets.PLAY_KEYSTORE_PASSWORD != '' && secrets.PLAY_KEY_ALIAS != '' && secrets.PLAY_KEY_PASSWORD != '' }}
+        env:
+          PLAY_KEYSTORE_BASE64: ${{ secrets.PLAY_KEYSTORE_BASE64 }}
+          RELEASE_STORE_FILE: ${{ github.workspace }}/app/release-keystore.jks
+          RELEASE_STORE_PASSWORD: ${{ secrets.PLAY_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.PLAY_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.PLAY_KEY_PASSWORD }}
+        run: |
+          trap 'rm -f "$RELEASE_STORE_FILE"' EXIT
+          printf '%s' "$PLAY_KEYSTORE_BASE64" | tr -d '\r\n ' | base64 --decode > "$RELEASE_STORE_FILE"
+          ./gradlew bundleRelease
+
+      - name: Upload Play Store AAB
+        if: ${{ secrets.PLAY_KEYSTORE_BASE64 != '' && secrets.PLAY_KEYSTORE_PASSWORD != '' && secrets.PLAY_KEY_ALIAS != '' && secrets.PLAY_KEY_PASSWORD != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: DFSK E5 User Manual Play Store AAB
+          path: app/build/outputs/bundle/release/app-release.aab
+
