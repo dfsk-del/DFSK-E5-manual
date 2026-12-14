@@ -1220,6 +1220,19 @@ table.spec-table tr:hover td { background: var(--surface-alt); }
 .fuse-row.active td:first-child { color: var(--accent); }
 
 /* Web Downloads Grid */
+.home-dl-section {
+  margin-top: 24px;
+}
+.home-dl-top {
+  align-items: center;
+  margin-bottom: 16px;
+}
+.home-dl-open-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
 .dl-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1245,9 +1258,10 @@ table.spec-table tr:hover td { background: var(--surface-alt); }
 }
 .dl-meta-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 4px 10px;
   margin-bottom: 6px;
 }
 .dl-lang {
@@ -1257,11 +1271,13 @@ table.spec-table tr:hover td { background: var(--surface-alt); }
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent);
+  overflow-wrap: anywhere;
 }
 .dl-type {
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--text-subtle);
+  overflow-wrap: anywhere;
 }
 .dl-title {
   margin: 0 0 4px;
@@ -1269,12 +1285,14 @@ table.spec-table tr:hover td { background: var(--surface-alt); }
   font-weight: 700;
   color: var(--text);
   line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 .dl-desc {
   margin: 0;
   font-size: 13px;
   color: var(--text-muted);
   line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 .dl-actions {
   display: flex;
@@ -1285,6 +1303,7 @@ table.spec-table tr:hover td { background: var(--surface-alt); }
 .dl-link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 7px;
   text-decoration: none;
 }
@@ -1405,6 +1424,25 @@ mark {
   .hero-specs-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+@media (max-width: 760px) {
+  .home-dl-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .home-dl-open-btn {
+    width: 100%;
+    text-align: center;
+  }
+  .home-dl-section .section-meta {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.45;
+    margin-top: 6px;
+  }
+}
+
 @media (max-width: 640px) {
   .topbar { padding: 0 10px; gap: 6px; }
   .topbar-left { gap: 6px; }
@@ -1430,6 +1468,41 @@ mark {
     padding: 7px 12px;
     max-width: 100%;
     text-align: start;
+  }
+  .home-dl-section { margin-top: 18px; }
+  .home-dl-section .page-kicker {
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+  }
+  .home-dl-section .section-title { font-size: 18px; }
+  .home-dl-open-btn {
+    justify-content: center;
+    text-align: center;
+  }
+  .dl-grid {
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+  .dl-card {
+    padding: 14px;
+    gap: 12px;
+  }
+  .dl-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+  .dl-actions .btn-primary,
+  .dl-actions .btn-secondary {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px 10px;
+    font-size: 13px;
   }
   .chapter-pager {
     flex-direction: column;
@@ -1461,6 +1534,12 @@ mark {
   }
   .lightbox { padding: 12px; }
   .lightbox-bar { flex-wrap: wrap; gap: 8px; }
+}
+
+@media (max-width: 380px) {
+  .dl-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 [dir="rtl"] .sidebar {
@@ -3945,14 +4024,14 @@ mark {
 
       ${renderHotspotPanel(state.hotspotTab, { showTabs: true })}
 
-      <section class="section-card" style="margin-top:24px;">
-        <div class="section-top" style="margin-bottom:16px;">
+      <section class="section-card home-dl-section">
+        <div class="section-top home-dl-top">
           <div>
             <div class="page-kicker" style="margin-bottom:4px;">${esc(h.dlKicker)}</div>
             <h2 class="section-title">${esc(h.dlTitle)}</h2>
             <div class="section-meta">${esc(h.dlMeta)}</div>
           </div>
-          <button class="btn-secondary" data-nav="downloads">${esc(h.dlOpenBtn)}</button>
+          <button class="btn-secondary home-dl-open-btn" data-nav="downloads">${esc(h.dlOpenBtn)}</button>
         </div>
         ${renderDownloadCards()}
       </section>
